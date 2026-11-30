@@ -31,3 +31,11 @@ Missing values, wrong formats and inconsistent data can make processing difficul
 3. Why are offsets critical?
 
 They help consumers remember their position and allow messages to be replayed.
+
+**Dirty CSV Data**
+
+I tested the pipeline using CSV data with missing values, incorrect formats and duplicate transactions.
+
+The producer sent all rows to Kafka, including incorrect ones. The consumer checked the data and printed VALID or INVALID without crashing.
+
+I also noticed that Kafka stores messages regardless of whether their content is correct. Data validation needs to be handled by the application.

@@ -10,8 +10,7 @@ BOOTSTRAP_SERVERS = "127.0.0.1:9092"
 TOPIC = "transactions-csv"
 
 # Path to clean CSV
-CSV_PATH = Path(__file__).parent / "data" / "transactions.csv"
-
+CSV_PATH = Path(__file__).parent / "data" / "transactions_dirty.csv"
 
 def main():
     producer = KafkaProducer(
