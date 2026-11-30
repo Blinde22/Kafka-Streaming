@@ -31,3 +31,11 @@ Changes to the structure can break consumers if they expect fields that are no l
 3. Why is Kafka often used as a source of truth?
 
 Because it keeps a log of events that can be replayed and checked later, as long as they remain within the retention period.
+
+**Dirty JSON Data**
+
+I tested the pipeline with incorrect JSON messages, including missing fields, wrong data types and invalid JSON syntax.
+
+The producer successfully sent all three messages to Kafka. The consumer detected the errors and continued running without crashing.
+
+This showed me that Kafka stores messages without validating their content, so data validation needs to be handled by the application.
